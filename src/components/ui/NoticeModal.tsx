@@ -40,7 +40,7 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
           </div>
           <div>
             <span className="text-xs font-mono tracking-wider uppercase text-cyan-400 font-semibold flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Step 1 Active Scope
+              <ShieldCheck className="w-3.5 h-3.5" /> Step 3 Active Scope
             </span>
             <h3 className="text-lg font-bold text-slate-100">{title}</h3>
           </div>
@@ -63,14 +63,30 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
         </p>
 
         {/* Roadmap Steps Summary */}
-        <div className="mb-6 p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs font-mono text-slate-400">
+        <div className="mb-6 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-400 space-y-1.5">
           <div className="text-slate-300 font-semibold mb-1">Fixed Roadmap Order:</div>
-          <ol className="list-decimal list-inside space-y-0.5 text-slate-400">
-            <li className="text-emerald-400 font-medium">Step 1: Setup & Landing (Current)</li>
-            <li className={targetStep.includes('Step 2') ? 'text-indigo-300 font-semibold' : ''}>Step 2: Authentication</li>
-            <li className={targetStep.includes('Step 3') ? 'text-indigo-300 font-semibold' : ''}>Step 3: Dashboard</li>
-            <li className={targetStep.includes('Step 4') ? 'text-indigo-300 font-semibold' : ''}>Step 4: Roadmap</li>
-          </ol>
+          <div className="space-y-1 text-slate-400">
+            <div className="flex items-center space-x-2 text-emerald-400">
+              <span>✓</span>
+              <span>Step 1: Setup & Landing (Completed)</span>
+            </div>
+            <div className="flex items-center space-x-2 text-emerald-400">
+              <span>✓</span>
+              <span>Step 2: Authentication (Completed)</span>
+            </div>
+            <div className="flex items-center space-x-2 text-cyan-300 font-semibold">
+              <span>●</span>
+              <span>Step 3: Dashboard (Active)</span>
+            </div>
+            <div className={`flex items-center space-x-2 ${targetStep.includes('Step 4') ? 'text-indigo-300 font-semibold' : 'text-slate-500'}`}>
+              <span>○</span>
+              <span>Step 4: Roadmap</span>
+            </div>
+            <div className={`flex items-center space-x-2 ${targetStep.includes('Step 5') || targetStep.includes('Step 6') || targetStep.includes('Step 7') ? 'text-indigo-300 font-semibold' : 'text-slate-500'}`}>
+              <span>○</span>
+              <span>Step 5+: Course Modules, Coding & Projects</span>
+            </div>
+          </div>
         </div>
 
         {/* Action Button */}
@@ -78,7 +94,7 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
           onClick={onClose}
           className="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-medium rounded-xl transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center space-x-2"
         >
-          <span>Continue Exploring Landing Page</span>
+          <span>Got it • Dismiss</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
