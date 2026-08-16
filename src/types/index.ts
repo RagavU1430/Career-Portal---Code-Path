@@ -21,5 +21,5 @@ export interface ProjectPreviewItem {
   description: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   tags: string[];
-  gradient: string;
+  accentClass: string;
 }

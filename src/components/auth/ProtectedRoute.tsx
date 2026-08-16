@@ -13,13 +13,13 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 p-[1px] shadow-lg shadow-indigo-500/20 animate-pulse">
+        <div className="w-12 h-12 rounded-xl bg-primary p-[1px] shadow-[0_4px_20px_rgba(0,0,0,0.25)] animate-pulse">
           <div className="w-full h-full bg-slate-950 rounded-[15px] flex items-center justify-center">
-            <Code2 className="w-6 h-6 text-cyan-400" />
+            <Code2 className="w-6 h-6 text-primary" />
           </div>
         </div>
         <div className="flex items-center space-x-2 text-slate-400 text-sm font-mono">
-          <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
+          <Loader2 className="w-4 h-4 animate-spin text-primary" />
           <span>Verifying authentication session...</span>
         </div>
       </div>

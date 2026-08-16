@@ -43,5 +43,5 @@ export interface QuickAccessItem {
   stepDescription: string;
   icon: LucideIcon;
   badge: string;
-  gradient: string;
+  accentClass: string;
 }

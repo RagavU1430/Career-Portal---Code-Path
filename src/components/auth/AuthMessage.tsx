@@ -15,15 +15,15 @@ export const AuthMessage: React.FC<AuthMessageProps> = ({ type, message }) => {
     <div
       className={`p-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-start space-x-2.5 ${
         isError
-          ? 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
-          : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+          ? 'bg-error/10 border border-error/30 text-error'
+          : 'bg-success/10 border border-success/30 text-success'
       }`}
       role="alert"
     >
       {isError ? (
-        <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+        <AlertCircle className="w-4 h-4 text-error flex-shrink-0 mt-0.5" />
       ) : (
-        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+        <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0 mt-0.5" />
       )}
       <span className="leading-relaxed">{message}</span>
     </div>

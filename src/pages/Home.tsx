@@ -36,7 +36,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-slate-100 flex flex-col justify-between selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="min-h-screen bg-background text-slate-100 flex flex-col justify-between selection:bg-primary/30 selection:text-primary">
       {/* Top Sticky Navigation */}
       <Navbar onOpenNotice={handleOpenNotice} />
 

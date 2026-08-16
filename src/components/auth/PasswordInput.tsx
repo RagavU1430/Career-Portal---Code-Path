@@ -29,7 +29,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
           id={id}
           type={showPassword ? 'text' : 'password'}
           className={`block w-full rounded-xl bg-slate-950 border ${
-            error ? 'border-rose-500/80 focus:ring-rose-500' : 'border-slate-800 focus:border-cyan-500/80 focus:ring-cyan-500/20'
+            error ? 'border-error/80 focus:ring-error' : 'border-slate-800 focus:border-primary/80 focus:ring-primary/20'
           } pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 transition-all ${className}`}
           {...props}
         />
@@ -42,7 +42,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
           {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
-      {error && <p className="text-xs text-rose-400 font-medium pt-0.5">{error}</p>}
+      {error && <p className="text-xs text-error font-medium pt-0.5">{error}</p>}
     </div>
   );
 };

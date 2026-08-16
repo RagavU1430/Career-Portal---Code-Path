@@ -16,17 +16,17 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
       stepDescription: 'Interactive structured course modules and video lessons are unlocking in Step 5.',
       icon: BookOpen,
       badge: 'Step 5',
-      gradient: 'from-cyan-500 to-blue-500',
+      accentClass: 'bg-primary',
     },
     {
       id: 'practice',
       title: 'Practice',
-      description: 'Solve curated coding problems and algorithmic challenges in-browser.',
-      targetStep: 'Step 6+: Coding System',
-      stepDescription: 'The in-browser code editor, Judge0 test runner, and DSA problem sets will be built in Step 6+.',
+      description: 'Browse curated coding problems and track self-guided practice status.',
+      targetStep: 'Step 8: Coding Problems',
+      stepDescription: 'The practice library is available now. In-browser editing and execution are scheduled for later steps.',
       icon: Code2,
-      badge: 'Step 6+',
-      gradient: 'from-indigo-500 to-purple-500',
+      badge: 'Step 8',
+      accentClass: 'bg-secondary',
     },
     {
       id: 'projects',
@@ -36,7 +36,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
       stepDescription: 'Portfolio project milestones and guided development tracks belong to Step 7+.',
       icon: FolderGit2,
       badge: 'Step 7+',
-      gradient: 'from-emerald-500 to-teal-500',
+      accentClass: 'bg-success',
     },
     {
       id: 'roadmap',
@@ -46,17 +46,17 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
       stepDescription: 'The interactive visual skill tree and roadmap explorer will be implemented in Step 4.',
       icon: Map,
       badge: 'Step 4',
-      gradient: 'from-amber-500 to-orange-500',
+      accentClass: 'bg-warning',
     },
   ];
 
   return (
     <div className="space-y-4">
       <div className="flex items-center space-x-2">
-        <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+        <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
           <LayoutGrid className="w-4 h-4" />
         </div>
-        <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+        <h2 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight">
           Quick Access
         </h2>
       </div>
@@ -68,13 +68,13 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
             <div
               key={item.id}
               onClick={() => onQuickAccessClick(item)}
-              className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all duration-200 cursor-pointer group shadow-lg flex flex-col justify-between space-y-4 hover:scale-[1.02]"
+              className="p-5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all duration-200 cursor-pointer group shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex flex-col justify-between space-y-4 hover:-translate-y-0.5"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.gradient} p-[1px]`}>
-                    <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center text-white">
-                      <Icon className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform" />
+                  <div className={`w-10 h-10 rounded-xl bg-primary p-[1px]`}>
+                    <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center text-slate-100">
+                      <Icon className="w-5 h-5 text-primary  transition-transform" />
                     </div>
                   </div>
                   <span className="text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
@@ -83,7 +83,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-base font-bold text-slate-100 group-hover:text-primaryHover transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-slate-400 leading-relaxed mt-1">
@@ -92,7 +92,7 @@ export const QuickAccess: React.FC<QuickAccessProps> = ({ onQuickAccessClick }) 
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-cyan-400 pt-2 border-t border-slate-800/80">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-primaryHover pt-2 border-t border-slate-800/80">
                 <span>Explore</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>

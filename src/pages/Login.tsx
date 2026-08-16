@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Mail, Loader2, ArrowRight, Terminal } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { AuthLayout } from '../components/auth/AuthLayout';
@@ -11,7 +11,14 @@ import { formatAuthError } from '../services/authService';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
-  const { signIn, signInWithGoogle, signInWithGitHub, loginAsDeveloper } = useAuth();
+  const {
+    user,
+    loading: authLoading,
+    signIn,
+    loginAsDeveloper,
+    signInWithGoogle,
+    signInWithGitHub,
+  } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -60,6 +67,12 @@ export const Login: React.FC = () => {
     }
   };
 
+  const handleDevLogin = () => {
+    setError(null);
+    loginAsDeveloper();
+    navigate('/app');
+  };
+
   const handleGoogleSignIn = async () => {
     setSocialLoading('google');
     setError(null);
@@ -82,14 +95,37 @@ export const Login: React.FC = () => {
     }
   };
 
-  const handleDeveloperLogin = () => {
-    loginAsDeveloper();
-    navigate('/app');
-  };
+  if (!authLoading && user) {
+    return <Navigate to="/app" replace />;
+  }
 
   return (
     <AuthLayout title="Welcome back" subtitle="Continue your learning journey.">
       <div className="space-y-6">
+        {/* Temporary Developer Local Bypass */}
+        <div className="rounded-xl border border-primary/40 bg-slate-950/80 p-3 shadow-sm">
+          <div className="flex items-center justify-between pb-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
+              <Terminal className="h-3.5 w-3.5" /> Dev Mode (Offline / Local)
+            </span>
+            <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-mono text-primary">
+              No Supabase Registration
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleDevLogin}
+            disabled={loading || socialLoading !== null}
+            className="flex w-full cursor-pointer items-center justify-center space-x-2 rounded-lg bg-primary py-2.5 px-3 text-xs font-mono font-bold text-surface transition-all hover:bg-primaryHover disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Terminal className="h-4 w-4 text-surface" />
+            <span>Developer Quick Login (Local Bypass)</span>
+          </button>
+          <p className="mt-1.5 text-center text-[10px] font-mono text-slate-500">
+            Instant local session — zero data sent to Supabase dashboard
+          </p>
+        </div>
+
         {/* Social Authentication */}
         <SocialAuthButtons
           onGoogleClick={handleGoogleSignIn}
@@ -99,9 +135,9 @@ export const Login: React.FC = () => {
         />
 
         {/* Separator */}
-        <div className="relative flex items-center justify-center my-4">
-          <div className="border-t border-slate-800 w-full"></div>
-          <span className="bg-slate-900 px-3 text-xs font-mono text-slate-500 uppercase tracking-wider absolute">
+        <div className="relative my-4 flex items-center justify-center">
+          <div className="w-full border-t border-slate-800"></div>
+          <span className="absolute bg-slate-900 px-3 text-xs font-mono uppercase tracking-wider text-slate-500">
             OR
           </span>
         </div>
@@ -136,7 +172,7 @@ export const Login: React.FC = () => {
           <div className="flex items-center justify-end">
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 hover:underline transition-colors"
+              className="text-xs font-medium text-primary transition-colors hover:text-primaryHover hover:underline"
             >
               Forgot password?
             </Link>
@@ -145,42 +181,30 @@ export const Login: React.FC = () => {
           <button
             type="submit"
             disabled={loading || socialLoading !== null}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01]"
+            className="flex w-full items-center justify-center space-x-2 rounded-xl bg-slate-800 py-3 px-4 font-semibold text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50 hover:scale-[1.01]"
           >
             {loading ? (
-              <Loader2 className="w-5 h-5 animate-spin text-white" />
+              <Loader2 className="h-5 w-5 animate-spin text-slate-100" />
             ) : (
               <>
-                <span>Sign In</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Sign In with Password</span>
+                <ArrowRight className="h-4 w-4" />
               </>
             )}
           </button>
         </form>
 
         {/* Register Navigation Link */}
-        <div className="text-center pt-2 border-t border-slate-800/60">
+        <div className="border-t border-slate-800/60 pt-2 text-center">
           <p className="text-xs text-slate-400">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-cyan-400 hover:text-cyan-300 hover:underline transition-colors"
+              className="font-semibold text-primary transition-colors hover:text-primaryHover hover:underline"
             >
               Create account
             </Link>
           </p>
-        </div>
-
-        {/* Developer Quick Login Mode */}
-        <div className="pt-2 border-t border-slate-800/40">
-          <button
-            type="button"
-            onClick={handleDeveloperLogin}
-            className="w-full py-2.5 px-3 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-dashed border-indigo-500/40 hover:border-indigo-400/80 text-indigo-300 hover:text-cyan-300 text-xs font-mono font-medium transition-all flex items-center justify-center space-x-2 group shadow-sm"
-          >
-            <Terminal className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-6 transition-transform" />
-            <span>⚡ Login as Developer (Instant Access)</span>
-          </button>
         </div>
       </div>
     </AuthLayout>

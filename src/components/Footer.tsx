@@ -1,55 +1,74 @@
 import React from 'react';
-import { Code2, Github, Terminal, Heart } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Code2, Terminal } from 'lucide-react';
 
 interface FooterProps {
   onOpenNotice: (title: string, targetStep: string, description: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenNotice }) => {
+  const navigate = useNavigate();
+
   const footerSections = [
     {
       title: 'Platform',
       links: [
-        { name: 'Learn', step: 'Step 5: Courses' },
-        { name: 'Practice', step: 'Step 6: Coding Sandbox' },
-        { name: 'Projects', step: 'Step 7: Real Projects' },
-        { name: 'Roadmap', step: 'Step 4: Interactive Roadmap' },
+        { name: 'Learn', path: '/courses/programming-fundamentals' },
+        { name: 'Roadmap', path: '/roadmap' },
+        { name: 'Practice', path: '/practice' },
+        { name: 'Projects', step: 'Upcoming Milestone', desc: 'Guided full-stack projects are scheduled for later milestones.' },
       ],
     },
     {
-      title: 'Resources',
+      title: 'Curriculum',
       links: [
-        { name: 'DSA', step: 'Algorithms & Data Structures' },
-        { name: 'SQL', step: 'Database Query Optimization' },
-        { name: 'AI/ML', step: 'Machine Learning Curriculum' },
-        { name: 'Programming', step: 'Computer Science Fundamentals' },
+        { name: 'Programming Fundamentals', path: '/courses/programming-fundamentals' },
+        { name: 'Data Structures & Algorithms', path: '/roadmap' },
+        { name: 'Database & SQL', path: '/roadmap' },
+        { name: 'AI / Machine Learning', path: '/roadmap' },
       ],
     },
     {
       title: 'Company',
       links: [
-        { name: 'About', step: 'Platform Overview' },
-        { name: 'Contact', step: 'Support & Inquiries' },
-        { name: 'GitHub', step: 'Open Source Community Repository' },
+        { name: 'About', path: '/' },
+        { name: 'Platform Overview', path: '/' },
+        { name: 'GitHub', external: 'https://github.com' },
       ],
     },
   ];
 
+  const handleLinkClick = (link: { name: string; path?: string; step?: string; desc?: string; external?: string }) => {
+    if (link.path) {
+      navigate(link.path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (link.external) {
+      window.open(link.external, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    onOpenNotice(link.name, link.step || 'Milestone Notice', link.desc || `The ${link.name} feature is scheduled for an upcoming release.`);
+  };
+
   return (
-    <footer className="bg-slate-950 border-t border-slate-800/80 pt-16 pb-12 text-slate-400 text-sm">
+    <footer className="bg-slate-100 border-t border-slate-800 pt-16 pb-12 text-slate-500 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-slate-900">
-          
           {/* Brand Col */}
           <div className="col-span-2 space-y-4">
-            <div className="flex items-center space-x-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 p-[1px]">
-                <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                  <Code2 className="w-4 h-4 text-cyan-400" />
-                </div>
+            <div
+              className="flex items-center space-x-3 cursor-pointer"
+              onClick={() => {
+                navigate('/');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              <div className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center">
+                <Code2 className="w-4 h-4 text-primary" />
               </div>
-              <span className="text-xl font-extrabold text-white font-mono tracking-tight">
-                CODE<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">PATH</span>
+              <span className="text-xl font-extrabold text-slate-100 font-mono tracking-tight">
+                CODE<span className="text-primary">PATH</span>
               </span>
             </div>
 
@@ -59,10 +78,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenNotice }) => {
 
             <div className="flex items-center space-x-3 text-xs font-mono text-slate-500 pt-2">
               <span className="flex items-center gap-1">
-                <Terminal className="w-3.5 h-3.5 text-indigo-400" /> Supabase Ready
+                <Terminal className="w-3.5 h-3.5 text-primary" /> Supabase Real Progress
               </span>
               <span>•</span>
-              <span className="text-cyan-400">React + TypeScript</span>
+              <span className="text-primary">React + TypeScript</span>
             </div>
           </div>
 
@@ -76,8 +95,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenNotice }) => {
                 {section.links.map((link) => (
                   <li key={link.name}>
                     <button
-                      onClick={() => onOpenNotice(link.name, link.step, `The ${link.name} section is configured for future development steps.`)}
-                      className="hover:text-cyan-400 transition-colors text-slate-400"
+                      type="button"
+                      onClick={() => handleLinkClick(link)}
+                      className="hover:text-primaryHover transition-colors text-slate-400 text-left"
                     >
                       {link.name}
                     </button>
@@ -86,22 +106,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenNotice }) => {
               </ul>
             </div>
           ))}
-
         </div>
 
         {/* Footer Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 font-mono space-y-4 sm:space-y-0">
           <div>
-            © {new Date().getFullYear()} CodePath. All rights reserved.
+            © {new Date().getFullYear()} CODEPATH. All rights reserved.
           </div>
 
           <div className="flex items-center space-x-4">
-            <span className="text-emerald-400 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span> Step 1 Foundation Active
+            <span className="text-success flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-success"></span> Learning Platform Live
             </span>
           </div>
         </div>
-
       </div>
     </footer>
   );

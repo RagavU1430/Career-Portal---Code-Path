@@ -24,7 +24,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 24,
     completedLessons: 0,
     iconName: 'Terminal',
-    color: 'from-cyan-500 to-blue-500',
+    color: 'bg-primary',
   },
   {
     id: 'oop',
@@ -34,7 +34,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 18,
     completedLessons: 0,
     iconName: 'Layers',
-    color: 'from-indigo-500 to-purple-500',
+    color: 'bg-primary',
   },
   {
     id: 'dsa',
@@ -44,7 +44,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 36,
     completedLessons: 0,
     iconName: 'Binary',
-    color: 'from-emerald-500 to-teal-500',
+    color: 'bg-primary',
   },
   {
     id: 'sql',
@@ -54,7 +54,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 16,
     completedLessons: 0,
     iconName: 'Database',
-    color: 'from-amber-500 to-orange-500',
+    color: 'bg-primary',
   },
   {
     id: 'datascience',
@@ -64,7 +64,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 22,
     completedLessons: 0,
     iconName: 'BarChart3',
-    color: 'from-pink-500 to-rose-500',
+    color: 'bg-primary',
   },
   {
     id: 'aiml',
@@ -74,7 +74,7 @@ export const initialLearningTracks: LearningTrack[] = [
     totalLessons: 28,
     completedLessons: 0,
     iconName: 'Sparkles',
-    color: 'from-violet-500 to-cyan-500',
+    color: 'bg-secondary',
   },
 ];
 

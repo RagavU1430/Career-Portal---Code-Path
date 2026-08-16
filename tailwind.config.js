@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const cssVar = (name) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
+
 export default {
   content: [
     "./index.html",
@@ -8,23 +10,61 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#090d16',
+        background: cssVar('background'),
         surface: {
-          DEFAULT: '#0f172a',
-          hover: '#1e293b',
-          border: '#1e293b',
-          card: '#0d1322',
+          DEFAULT: cssVar('surface'),
+          secondary: cssVar('surface-2'),
+          hover: cssVar('surface-2'),
+          border: cssVar('border'),
+          card: cssVar('surface'),
+        },
+        primary: {
+          DEFAULT: cssVar('primary'),
+          hover: cssVar('primary-hover'),
+        },
+        primaryHover: cssVar('primary-hover'),
+        secondary: cssVar('secondary'),
+        success: cssVar('success'),
+        warning: cssVar('warning'),
+        error: cssVar('error'),
+        info: cssVar('info'),
+        code: {
+          DEFAULT: cssVar('code'),
+          border: cssVar('code-border'),
+        },
+        slate: {
+          50: '#FFFDF8',
+          100: '#292722',
+          200: '#292722',
+          300: '#625D55',
+          400: '#625D55',
+          500: '#8A847B',
+          600: '#8A847B',
+          700: '#E4DED2',
+          800: '#D8D1C5',
+          850: '#EEE9DF',
+          900: '#FFFDF8',
+          950: '#F7F4EE',
         },
         brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          cyan: '#06b6d4',
-          emerald: '#10b981',
-        }
+          50: '#FFFDF8',
+          100: '#EEE9DF',
+          400: cssVar('primary'),
+          500: cssVar('primary'),
+          600: cssVar('primary-hover'),
+          700: cssVar('primary-hover'),
+          accent: cssVar('secondary'),
+          positive: cssVar('success'),
+        },
+        neutral: {
+          paper: '#F7F4EE',
+          card: '#FFFDF8',
+          inset: '#EEE9DF',
+          line: '#D8D1C5',
+          ink: '#292722',
+          copy: '#625D55',
+          quiet: '#8A847B',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -38,14 +78,14 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-2px)' },
         },
         glow: {
-          '0%': { opacity: '0.4', filter: 'drop-shadow(0 0 15px rgba(99, 102, 241, 0.4))' },
-          '100%': { opacity: '0.8', filter: 'drop-shadow(0 0 25px rgba(6, 182, 212, 0.7))' },
-        }
-      }
+          '0%': { opacity: '0.85', filter: 'none' },
+          '100%': { opacity: '1', filter: 'none' },
+        },
+      },
     },
   },
   plugins: [],
-}
+};

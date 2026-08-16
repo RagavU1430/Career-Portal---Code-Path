@@ -14,10 +14,10 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
       value: `${stats.streak} Days`,
       subtitle: 'Daily consistency',
       icon: Flame,
-      color: 'text-amber-400',
-      bgGradient: 'from-amber-500/10 to-orange-500/5',
-      borderColor: 'border-amber-500/20',
-      iconBg: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      color: 'text-warning',
+      bgAccentClass: 'bg-warning/10',
+      borderColor: 'border-warning/20',
+      iconBg: 'bg-warning/10 text-warning border-warning/30',
     },
     {
       id: 'lessons',
@@ -25,10 +25,10 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
       value: `${stats.lessonsCompleted}`,
       subtitle: 'Structured modules',
       icon: BookOpen,
-      color: 'text-cyan-400',
-      bgGradient: 'from-cyan-500/10 to-blue-500/5',
-      borderColor: 'border-cyan-500/20',
-      iconBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+      color: 'text-primary',
+      bgAccentClass: 'bg-primary/10',
+      borderColor: 'border-primary/20',
+      iconBg: 'bg-primary/10 text-primary border-primary/30',
     },
     {
       id: 'problems',
@@ -36,10 +36,10 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
       value: `${stats.problemsSolved}`,
       subtitle: 'Algorithms & SQL',
       icon: Code2,
-      color: 'text-indigo-400',
-      bgGradient: 'from-indigo-500/10 to-purple-500/5',
-      borderColor: 'border-indigo-500/20',
-      iconBg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+      color: 'text-primary',
+      bgAccentClass: 'bg-secondary/10',
+      borderColor: 'border-primary/20',
+      iconBg: 'bg-primary/10 text-primary border-primary/30',
     },
     {
       id: 'xp',
@@ -47,10 +47,10 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
       value: `${stats.xp} XP`,
       subtitle: 'Platform progression',
       icon: Trophy,
-      color: 'text-emerald-400',
-      bgGradient: 'from-emerald-500/10 to-teal-500/5',
-      borderColor: 'border-emerald-500/20',
-      iconBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+      color: 'text-success',
+      bgAccentClass: 'bg-success/10',
+      borderColor: 'border-success/20',
+      iconBg: 'bg-success/10 text-success border-success/30',
     },
   ];
 
@@ -61,7 +61,7 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
         return (
           <div
             key={item.id}
-            className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${item.bgGradient} bg-slate-900/80 border ${item.borderColor} p-5 sm:p-6 shadow-xl backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] hover:border-slate-700`}
+            className={`relative overflow-hidden rounded-xl bg-slate-900 border ${item.borderColor} p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.25)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-700`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
@@ -73,7 +73,7 @@ export const StatCard: React.FC<StatCardProps> = ({ stats }) => {
             </div>
 
             <div className="mt-4 flex items-baseline justify-between">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-mono">
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight font-mono">
                 {item.value}
               </div>
               <span className="text-[11px] text-slate-500 font-medium">

@@ -74,7 +74,7 @@ export const ResetPassword: React.FC = () => {
             </p>
             <button
               onClick={() => navigate('/login')}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center space-x-2 hover:scale-[1.01]"
+              className="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primaryHover text-surface font-semibold shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all flex items-center justify-center space-x-2 hover:scale-[1.01]"
             >
               <span>Return to Login</span>
               <ArrowRight className="w-4 h-4" />
@@ -105,10 +105,10 @@ export const ResetPassword: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center space-x-2 disabled:opacity-50 hover:scale-[1.01]"
+              className="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primaryHover text-surface font-semibold shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all flex items-center justify-center space-x-2 disabled:opacity-50 hover:scale-[1.01]"
             >
               {loading ? (
-                <Loader2 className="w-5 h-5 animate-spin text-white" />
+                <Loader2 className="w-5 h-5 animate-spin text-slate-100" />
               ) : (
                 <>
                   <span>Update Password</span>
