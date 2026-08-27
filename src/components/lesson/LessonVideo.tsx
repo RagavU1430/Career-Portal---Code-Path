@@ -48,7 +48,7 @@ const buildEmbedUrl = (videoId: string, startSeconds?: number): string => {
     params.set('start', String(startSeconds));
   }
 
-  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 };
 
 export const LessonVideo: React.FC<LessonVideoProps> = ({
