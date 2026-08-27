@@ -63,7 +63,7 @@ export const ActivityHeatmap: React.FC = () => {
     startDate.setDate(startDate.getDate() - startDate.getDay());
 
     const cells: HeatCell[] = [];
-    const monthSet: { label: string; weekIndex: number }[] = [];
+    const monthLabels: { label: string; weekIndex: number }[] = [];
     let seenMonths = new Set<string>();
     let weekIndex = 0;
     let dayIndex = 0;
