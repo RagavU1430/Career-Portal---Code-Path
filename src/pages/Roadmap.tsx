@@ -19,6 +19,7 @@ import { coursesCatalog } from '../data/courseData';
 import { roadmapFilters, roadmapStages } from '../data/roadmapData';
 import { useProgress } from '../hooks/useProgress';
 import { useAuth } from '../hooks/useAuth';
+import { PageMeta } from '../components/seo/PageMeta';
 import type { RoadmapCategory, RoadmapStage } from '../types/roadmap';
 
 const stageIcons = [Code2, Route, BarChart3, Database, Code2, BarChart3, Route, Cloud, Code2, Briefcase];
@@ -77,6 +78,10 @@ export const Roadmap: React.FC = () => {
       <LearningTopBar course={course} title="Learning Roadmap" onOpenNotice={handleOpenNotice} />
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6 lg:px-8">
+        <PageMeta
+          title="Learning Roadmap"
+          description="Explore the full CODEPATH developer roadmap. From programming basics to advanced AI/ML, Cloud, and job readiness — each stage mapped with real progress tracking."
+        />
         <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>

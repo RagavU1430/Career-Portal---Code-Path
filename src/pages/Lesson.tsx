@@ -19,6 +19,7 @@ import {
 import { CodeExample } from '../components/lesson/CodeExample';
 import { KnowledgeCheck } from '../components/lesson/KnowledgeCheck';
 import { LessonVideo } from '../components/lesson/LessonVideo';
+import { CodeWorkspace } from '../components/lesson/CodeWorkspace';
 import { Breadcrumbs } from '../components/learning/Breadcrumbs';
 import { LearningAppShell } from '../components/learning/LearningAppShell';
 import { LearningUnavailable } from '../components/learning/LearningUnavailable';
@@ -30,6 +31,7 @@ import { getLessonById } from '../data/lessonData';
 import { useProgress } from '../hooks/useProgress';
 import { useAuth } from '../hooks/useAuth';
 import { canAccessTopic } from '../utils/courseAccess';
+import { PageMeta } from '../components/seo/PageMeta';
 
 export const LessonPage: React.FC = () => {
   const {
@@ -273,6 +275,13 @@ export const LessonPage: React.FC = () => {
       }
     >
       <div className="mx-auto max-w-4xl space-y-4 pb-4">
+        {/* Phase 4: Dynamic SEO metadata per lesson */}
+        <PageMeta
+          title={lesson.title}
+          description={lesson.description}
+          ogTitle={`${lesson.title} — ${lesson.moduleTitle} | CODEPATH`}
+          ogDescription={`Learn ${lesson.title} in ${lesson.moduleTitle}. Watch English and Tamil video tutorials, read theory, and practice with code examples on CODEPATH.`}
+        />
         <Breadcrumbs
           items={[
             { label: course.title, to: `/courses/${course.id}` },
@@ -609,6 +618,28 @@ export const LessonPage: React.FC = () => {
                 </div>
               </section>
             )}
+          </div>
+        )}
+
+        {/* Phase 3: In-Browser Code Workspace (Monaco + Pyodide) */}
+        {activeTab === 'workspace' && (
+          <div className="space-y-4">
+            <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+              <div className="flex items-start gap-3">
+                <Code2 className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                <div>
+                  <h2 className="text-xl font-bold text-slate-100">Code Workspace</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    Write and run code directly in your browser. JavaScript runs instantly in a sandbox;
+                    Python runs via WebAssembly (Pyodide) — no installation needed.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <CodeWorkspace
+              initialCode={lesson.codeExample.code}
+              defaultLanguage={lesson.codeExample.language === 'python' ? 'python' : 'javascript'}
+            />
           </div>
         )}
 

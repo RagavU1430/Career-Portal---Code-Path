@@ -8,6 +8,7 @@ import { ProblemFilters } from '../components/practice/ProblemFilters';
 import { ProblemRow } from '../components/practice/ProblemRow';
 import { defaultProblemFilters, problemTopics } from '../data/problemMeta';
 import { useProblems } from '../hooks/useProblems';
+import { PageMeta } from '../components/seo/PageMeta';
 import type { ProblemDifficulty, ProblemFilters as ProblemFiltersType, ProblemSort, ProblemStatus } from '../types/problem';
 
 const difficultyValues = ['easy', 'medium', 'hard'];
@@ -89,6 +90,10 @@ export const Practice: React.FC = () => {
       <LearningTopBar title="Practice" onOpenNotice={handleOpenNotice} />
 
       <main className="mx-auto grid max-w-7xl gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-8">
+        <PageMeta
+          title="Practice Problems"
+          description="Sharpen your coding skills with a curated library of programming problems on CODEPATH. Filter by topic, difficulty, and status — track your solved problems over time."
+        />
         <aside className="hidden rounded-xl border border-slate-800 bg-slate-900 p-4 lg:block lg:self-start lg:sticky lg:top-20">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Practice

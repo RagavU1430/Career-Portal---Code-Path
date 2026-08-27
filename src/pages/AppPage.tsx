@@ -13,16 +13,32 @@ import {
 import { LearningTopBar } from '../components/learning/LearningTopBar';
 import { NoticeModal } from '../components/ui/NoticeModal';
 import { DailyCodingCard } from '../components/dashboard/DailyCodingCard';
+import { WelcomeCard } from '../components/dashboard/WelcomeCard';
+import { MilestoneCelebrationModal } from '../components/dashboard/MilestoneCelebrationModal';
+import { ActivityHeatmap } from '../components/dashboard/ActivityHeatmap';
+import { ProgressCharts } from '../components/dashboard/ProgressCharts';
 import { coursesCatalog } from '../data/courseData';
 import { initialLearningTracks } from '../data/dashboardData';
 import { useAuth } from '../hooks/useAuth';
 import { useProgress } from '../hooks/useProgress';
+import { useGamification } from '../hooks/useGamification';
+import { PageMeta } from '../components/seo/PageMeta';
 import type { LearningTrack } from '../types/dashboard';
 
 export const AppPage: React.FC = () => {
   const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const { continueLearning, summary, getCourseProgressById, progressMap, isLoading } = useProgress();
+  const {
+    streakCount,
+    isActiveToday,
+    xpPoints,
+    xpProgress,
+    xpToNextLevel,
+    level,
+    milestone,
+    dismissMilestone,
+  } = useGamification();
 
   const course = coursesCatalog['programming-fundamentals'];
   const courseProgress = getCourseProgressById('programming-fundamentals');
@@ -82,41 +98,26 @@ export const AppPage: React.FC = () => {
       />
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6 lg:px-8">
-        {/* Welcome Banner */}
-        <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Welcome back
-              </p>
-              <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-100">
-                {displayName}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-                Continue the current course, practice the concept, and move through the
-                roadmap one short lesson at a time.
-              </p>
-            </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={() => navigate('/practice')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-800 px-4 py-2.5 text-sm font-bold text-slate-300 hover:bg-slate-900 hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                Practice Problems
-                <Code2 className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate(continueLearning.route)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-surface hover:bg-primaryHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                Continue Learning
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </section>
+        <PageMeta
+          title="Dashboard"
+          description="Track your CODEPATH learning progress, complete daily coding challenges, and continue your developer journey from the dashboard."
+        />
+        {/* Milestone celebration modal — rendered at page level so it overlays everything */}
+        {milestone && (
+          <MilestoneCelebrationModal milestone={milestone} onDismiss={dismissMilestone} />
+        )}
+
+        {/* Welcome Banner — enriched with streak + XP gamification */}
+        <WelcomeCard
+          displayName={displayName}
+          onContinueLearning={() => navigate(continueLearning.route)}
+          streakCount={streakCount}
+          isActiveToday={isActiveToday}
+          xpPoints={xpPoints}
+          xpProgress={xpProgress}
+          xpToNextLevel={xpToNextLevel}
+          level={level}
+        />
 
         {/* Daily Coding Challenge (Topic-Connected LeetCode Practice) */}
         <DailyCodingCard />
@@ -337,6 +338,12 @@ export const AppPage: React.FC = () => {
             </div>
           </article>
         </section>
+
+        {/* Phase 2: Activity Heatmap */}
+        <ActivityHeatmap />
+
+        {/* Phase 2: Progress Charts (Radar + Bar) */}
+        <ProgressCharts />
       </main>
 
       <NoticeModal

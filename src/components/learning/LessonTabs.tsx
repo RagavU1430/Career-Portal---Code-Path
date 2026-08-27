@@ -1,7 +1,8 @@
 import React from 'react';
-import { BookOpen, ClipboardList, FileText, PlaySquare } from 'lucide-react';
+import { BookOpen, ClipboardList, Code2, FileText, PlaySquare } from 'lucide-react';
 
-export type LessonTabId = 'learn' | 'video' | 'notes' | 'practice';
+// Phase 3: Added 'workspace' tab for the in-browser Monaco code editor
+export type LessonTabId = 'learn' | 'video' | 'notes' | 'practice' | 'workspace';
 
 interface LessonTabsProps {
   activeTab: LessonTabId;
@@ -13,6 +14,7 @@ const tabs: Array<{ id: LessonTabId; label: string; icon: typeof BookOpen }> = [
   { id: 'video', label: 'Video', icon: PlaySquare },
   { id: 'notes', label: 'Notes', icon: FileText },
   { id: 'practice', label: 'Practice', icon: ClipboardList },
+  { id: 'workspace', label: 'Workspace', icon: Code2 },
 ];
 
 export const LessonTabs: React.FC<LessonTabsProps> = ({ activeTab, onChange }) => {
