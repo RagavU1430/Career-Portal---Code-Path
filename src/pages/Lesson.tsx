@@ -271,6 +271,7 @@ export const LessonPage: React.FC = () => {
           nextLabel={nextTopic ? `Next: ${nextTopic.topic.title}` : 'Back to course'}
           onPrevious={() => navigate(`/courses/${course.id}/modules/${moduleData.id}`)}
           onNext={handleNext}
+          nextDisabled={Boolean(nextTopic && !isLessonCompleted && !isAdmin)}
         />
       }
     >
