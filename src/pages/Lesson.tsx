@@ -217,6 +217,13 @@ export const LessonPage: React.FC = () => {
     }
   };
 
+  // Auto-mark complete when video (60s) + quiz (3/3) requirements are met
+  useEffect(() => {
+    if (isRequirementsMet && !isLessonCompleted && !isSaving) {
+      void handleMarkComplete();
+    }
+  }, [isRequirementsMet, isLessonCompleted, isSaving]);
+
   const handleDevResetLesson = async () => {
     setWatchedSeconds(0);
     setQuizAnswers({});
