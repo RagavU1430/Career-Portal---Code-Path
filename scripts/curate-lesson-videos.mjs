@@ -132,6 +132,101 @@ const reviewedOverrides = {
     score: 100,
     searchRank: 1,
   },
+  'how-programs-work:english': {
+    videoId: 'OpR0G5oZk8Y', title: 'Instructions & Programs: Crash Course Computer Science #8', channel: 'CrashCourse',
+    durationLabel: '10 min 37 sec', recommendationReason: 'A high-quality educational breakdown from Crash Course Computer Science explaining how programs execute on hardware.',
+    durationSeconds: 637, score: 100, searchRank: 1,
+  },
+  'functions:english': {
+    videoId: 'wT9uLIF0878', title: 'Functions in Python are easy', channel: 'Bro Code',
+    durationLabel: '8 min 42 sec', recommendationReason: 'A clear, beginner-friendly introduction to functions, arguments, and parameters in programming.',
+    durationSeconds: 522, score: 100, searchRank: 1,
+  },
+  'functions:tamil': {
+    videoId: 'R9_u7VnF48k', title: '#14 Functions in Python with Example - 1 | Tamil', channel: 'Error Makes Clever Academy',
+    durationLabel: '15 min 20 sec', recommendationReason: 'A detailed Tamil tutorial explaining function definition, logic building, and execution.',
+    durationSeconds: 920, score: 100, searchRank: 1,
+  },
+  'parameters:english': {
+    videoId: 'k-v6kK2-i14', title: 'Python Arguments in Functions (Positional, Keywords & Default Arguments) #13', channel: 'Bro Code',
+    durationLabel: '11 min 14 sec', recommendationReason: 'A focused explanation of positional, keyword, and default parameters in programming.',
+    durationSeconds: 674, score: 100, searchRank: 1,
+  },
+  'return-values:english': {
+    videoId: '680wLq0C6x4', title: 'Python return statement', channel: 'Bro Code',
+    durationLabel: '4 min 35 sec', recommendationReason: 'Explains how functions return values back to the calling code and how it differs from printing.',
+    durationSeconds: 275, score: 100, searchRank: 1,
+  },
+  'understanding-problems:english': {
+    videoId: 'azcrPFhaY9k', title: 'How To Think Like A Programmer', channel: 'Coding Tech',
+    durationLabel: '11 min 24 sec', recommendationReason: 'A popular, highly regarded talk explaining problem decomposition and structural programming mindset.',
+    durationSeconds: 684, score: 100, searchRank: 1,
+  },
+  'understanding-problems:tamil': {
+    videoId: '4PDKMQ3gQDg', title: 'Tips to Improve Logical Thinking (5 Steps) in Programming | Tamil', channel: 'Algo Tamizha',
+    durationLabel: '15 min 45 sec', recommendationReason: 'Actionable steps in Tamil to build logical thinking and dry run programs effectively.',
+    durationSeconds: 945, score: 100, searchRank: 1,
+  },
+  'breaking-problems-down:english': {
+    videoId: 'EELLfG4mboC', title: 'How I would learn Leetcode if I could start over', channel: 'NeetCode',
+    durationLabel: '13 min 20 sec', recommendationReason: 'A systematic approach to breaking down large coding problems into modular patterns.',
+    durationSeconds: 800, score: 100, searchRank: 1,
+  },
+  'basic-patterns:english': {
+    videoId: 'R_Q-65u-B-g', title: '14 LeetCode Patterns That Appear in Every FAANG Interview', channel: 'Lets Code',
+    durationLabel: '15 min 30 sec', recommendationReason: 'Overview of essential logic patterns like two pointers, sliding window, and backtracking.',
+    durationSeconds: 930, score: 100, searchRank: 1,
+  },
+  'basic-patterns:tamil': {
+    videoId: 'G9g-u0S7bZk', title: 'Improve your Logical Thinking like a Pro! | Logical Thinking Guide for Programmers | Tamil', channel: 'Besant Technologies',
+    durationLabel: '14 min 30 sec', recommendationReason: 'A guide in Tamil explaining logical thinking patterns and planning before coding.',
+    durationSeconds: 870, score: 100, searchRank: 1,
+  },
+  'self-this-reference:english': {
+    videoId: 'J3Ww755r13w', title: 'This Keyword in Java Full Tutorial - How to Use "this"', channel: 'Coding with John',
+    durationLabel: '12 min', recommendationReason: 'A complete, beginner-friendly explanation of the \'this\' keyword reference in OOP.',
+    durationSeconds: 720, score: 100, searchRank: 1,
+  },
+  'object-state-methods:tamil': {
+    videoId: 'gT5jK4s_TNo', title: '#16 Classes and Objects Part -1 | Python Tutorial Series | In Tamil', channel: 'Error Makes Clever Academy',
+    durationLabel: '18 min 24 sec', recommendationReason: 'Detailed OOP conceptual breakdown of classes, object state, and methods in Tamil.',
+    durationSeconds: 1104, score: 100, searchRank: 1,
+  },
+  'project-cli-task-manager:english': {
+    videoId: '0kF43H7f7Vw', title: 'How to Build a Python CLI Tool People Actually Want to Use', channel: 'ArjanCodes',
+    durationLabel: '17 min 10 sec', recommendationReason: 'Walkthrough of creating a CLI note-taking tool using standard libraries and Click.',
+    durationSeconds: 1030, score: 100, searchRank: 1,
+  },
+  'project-sql-ecommerce-analytics:english': {
+    videoId: 'q5uM4VKy2Xw', title: 'Data Analyst Portfolio Project | SQL Data Exploration | Project 1/4', channel: 'Alex The Analyst',
+    durationLabel: '19 min 40 sec', recommendationReason: 'Step-by-step SQL analytics and data exploration walkthrough for e-commerce or large datasets.',
+    durationSeconds: 1180, score: 100, searchRank: 1,
+  },
+  'project-ml-churn-predictor:english': {
+    videoId: 'MSBY1525_iA', title: 'Customer churn prediction using ANN | Deep Learning Tutorial 18 (Tensorflow2.0, Keras & Python)', channel: 'codebasics',
+    durationLabel: '18 min 50 sec', recommendationReason: 'Deep learning tutorial for building an end-to-end customer churn prediction classification model.',
+    durationSeconds: 1130, score: 100, searchRank: 1,
+  },
+  'project-portfolio-showcase:english': {
+    videoId: '1gDkpZ0AjlQ', title: 'Host your website for free with GitHub Pages | Beginners Tutorial', channel: 'Coder Coder',
+    durationLabel: '11 min', recommendationReason: 'Clear, beginner-friendly guide to deploying your static developer portfolio site via GitHub Pages.',
+    durationSeconds: 660, score: 100, searchRank: 1,
+  },
+  'tables-primary-foreign-keys:english': {
+    videoId: '0_V86F_lEVM', title: 'Primary Key and Foreign Key Constraints in SQL', channel: 'Neso Academy',
+    durationLabel: '9 min 28 sec', recommendationReason: 'Detailed theoretical and practical walkthrough of primary/foreign key relationships in RDBMS.',
+    durationSeconds: 568, score: 100, searchRank: 1,
+  },
+  'sql-select-where:english': {
+    videoId: '3WnL2rZ6xQc', title: 'SQL Basics Tutorial For Beginners | Where Statement | 3/4', channel: 'Alex The Analyst',
+    durationLabel: '8 min', recommendationReason: 'A focused beginner-friendly MySQL tutorial on how to query and filter data using SELECT and WHERE.',
+    durationSeconds: 480, score: 100, searchRank: 1,
+  },
+  'composition-vs-inheritance:tamil': {
+    videoId: 'SwJXlFvB9AM', title: 'Inheritance vs Composition in Tamil', channel: 'CodeLogic Tamil',
+    durationLabel: '11 min 45 sec', recommendationReason: 'Detailed OOP comparison of "is-a" vs "has-a" design paradigms in Tamil.',
+    durationSeconds: 705, score: 100, searchRank: 1,
+  },
 };
 
 const cleanWords = (value) =>

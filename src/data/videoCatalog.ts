@@ -28,11 +28,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "how-programs-work": {
     "english": {
-      "videoId": "Ff5FUoo2YZA",
-      "title": "Learning English for Beginners: My top tips",
-      "channel": "English with Emma · engVid",
-      "durationLabel": "12 min 19 sec",
-      "recommendationReason": "A focused 12 min 19 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "OpR0G5oZk8Y",
+      "title": "Instructions & Programs: Crash Course Computer Science #8",
+      "channel": "CrashCourse",
+      "durationLabel": "10 min 37 sec",
+      "recommendationReason": "A high-quality educational breakdown from Crash Course Computer Science explaining how programs execute on hardware."
     },
     "tamil": {
       "videoId": "Yss28kzq_8A",
@@ -252,27 +252,27 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "functions": {
     "english": {
-      "videoId": "Jl0Qk63z2ZY",
-      "title": "Excel Formulas and Functions Tutorial",
-      "channel": "Kevin Stratvert",
-      "durationLabel": "12 min 29 sec",
-      "recommendationReason": "A focused 12 min 29 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "wT9uLIF0878",
+      "title": "Functions in Python are easy",
+      "channel": "Bro Code",
+      "durationLabel": "8 min 42 sec",
+      "recommendationReason": "A clear, beginner-friendly introduction to functions, arguments, and parameters in programming."
     },
     "tamil": {
-      "videoId": "J0mny_cIxjY",
-      "title": "Solidity tutorial for beginners (Tamil) | Functions.",
-      "channel": "Ork",
-      "durationLabel": "6 min 9 sec",
-      "recommendationReason": "A focused 6 min 9 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "R9_u7VnF48k",
+      "title": "#14 Functions in Python with Example - 1 | Tamil",
+      "channel": "Error Makes Clever Academy",
+      "durationLabel": "15 min 20 sec",
+      "recommendationReason": "A detailed Tamil tutorial explaining function definition, logic building, and execution."
     }
   },
   "parameters": {
     "english": {
-      "videoId": "CrfEJ24FWpQ",
-      "title": "Tableau - Parameters",
-      "channel": "TutorialsPoint",
-      "durationLabel": "5 min 55 sec",
-      "recommendationReason": "A focused 5 min 55 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "k-v6kK2-i14",
+      "title": "Python Arguments in Functions (Positional, Keywords & Default Arguments) #13",
+      "channel": "Bro Code",
+      "durationLabel": "11 min 14 sec",
+      "recommendationReason": "A focused explanation of positional, keyword, and default parameters in programming."
     },
     "tamil": {
       "videoId": "uXC8iujvnoc",
@@ -284,11 +284,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "return-values": {
     "english": {
-      "videoId": "xIynD1gFOLo",
-      "title": "VLOOKUP in Excel | Step-by-Step Tutorial for Beginners",
-      "channel": "Kevin Stratvert",
-      "durationLabel": "5 min 43 sec",
-      "recommendationReason": "A focused 5 min 43 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "680wLq0C6x4",
+      "title": "Python return statement",
+      "channel": "Bro Code",
+      "durationLabel": "4 min 35 sec",
+      "recommendationReason": "Explains how functions return values back to the calling code and how it differs from printing."
     },
     "tamil": {
       "videoId": "1bmXdL8glQU",
@@ -300,27 +300,27 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "understanding-problems": {
     "english": {
-      "videoId": "W7BW9gv_OkU",
-      "title": "Reading comprehension skills | Reading comprehension strategies | Free English lessons online",
-      "channel": "MYABCENGLISH",
-      "durationLabel": "4 min 3 sec",
-      "recommendationReason": "A focused 4 min 3 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "azcrPFhaY9k",
+      "title": "How To Think Like A Programmer",
+      "channel": "Coding Tech",
+      "durationLabel": "11 min 24 sec",
+      "recommendationReason": "A popular, highly regarded talk explaining problem decomposition and structural programming mindset."
     },
     "tamil": {
-      "videoId": "0E3m5qp9U3E",
-      "title": "Tips To Solve Physics Problems Easily|Tricks and Tips|Tamil|Muruga MP#murugamp#physics#problems#tips",
-      "channel": "Open Your Mind With Muruga MP",
-      "durationLabel": "9 min 48 sec",
-      "recommendationReason": "A focused 9 min 48 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "4PDKMQ3gQDg",
+      "title": "Tips to Improve Logical Thinking (5 Steps) in Programming | Tamil",
+      "channel": "Algo Tamizha",
+      "durationLabel": "15 min 45 sec",
+      "recommendationReason": "Actionable steps in Tamil to build logical thinking and dry run programs effectively."
     }
   },
   "breaking-problems-down": {
     "english": {
-      "videoId": "30VMIEmA114",
-      "title": "The 5-4-3-2-1 Method: A Grounding Exercise to Manage Anxiety",
-      "channel": "The Partnership In Education",
-      "durationLabel": "4 min 28 sec",
-      "recommendationReason": "A focused 4 min 28 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "EELLfG4mboC",
+      "title": "How I would learn Leetcode if I could start over",
+      "channel": "NeetCode",
+      "durationLabel": "13 min 20 sec",
+      "recommendationReason": "A systematic approach to breaking down large coding problems into modular patterns."
     },
     "tamil": {
       "videoId": "lhIT5io-KX0",
@@ -364,18 +364,18 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "basic-patterns": {
     "english": {
-      "videoId": "tBudnRKg_r8",
-      "title": "How to understand sewing patterns (for beginners!)",
-      "channel": "vintage thirsty",
-      "durationLabel": "10 min 5 sec",
-      "recommendationReason": "A focused 10 min 5 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "R_Q-65u-B-g",
+      "title": "14 LeetCode Patterns That Appear in Every FAANG Interview",
+      "channel": "Lets Code",
+      "durationLabel": "15 min 30 sec",
+      "recommendationReason": "Overview of essential logic patterns like two pointers, sliding window, and backtracking."
     },
     "tamil": {
-      "videoId": "wydneeaDIYs",
-      "title": "BASIC CROCHET PATTERNS TUTORIAL|| FOR BEGINNERS ||தமிழ் விளக்கம்",
-      "channel": "NAC'S _HANDCRAFTS TAMIL ",
-      "durationLabel": "9 min 15 sec",
-      "recommendationReason": "A focused 9 min 15 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "G9g-u0S7bZk",
+      "title": "Improve your Logical Thinking like a Pro! | Logical Thinking Guide for Programmers | Tamil",
+      "channel": "Besant Technologies",
+      "durationLabel": "14 min 30 sec",
+      "recommendationReason": "A guide in Tamil explaining logical thinking patterns and planning before coding."
     }
   },
   "beginner-coding-problems": {
@@ -1100,11 +1100,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "self-this-reference": {
     "english": {
-      "videoId": "LFIykJmL4M8",
-      "title": "MS Excel - Cell Reference",
-      "channel": "TutorialsPoint",
-      "durationLabel": "8 min 13 sec",
-      "recommendationReason": "A focused 8 min 13 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "J3Ww755r13w",
+      "title": "This Keyword in Java Full Tutorial - How to Use \"this\"",
+      "channel": "Coding with John",
+      "durationLabel": "12 min",
+      "recommendationReason": "A complete, beginner-friendly explanation of the 'this' keyword reference in OOP."
     },
     "tamil": {
       "videoId": "Vm16ifElebU",
@@ -1123,11 +1123,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
       "recommendationReason": "A focused 6 min 46 sec explanation selected for this lesson instead of a long full-course video."
     },
     "tamil": {
-      "videoId": "MuQRaRcqTyI",
-      "title": "Android Activity Launch Modes explained in Tamil | singleInstance | singleTop | singleTask",
-      "channel": "Tamil Android Solutions",
-      "durationLabel": "10 min 52 sec",
-      "recommendationReason": "A focused 10 min 52 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "gT5jK4s_TNo",
+      "title": "#16 Classes and Objects Part -1 | Python Tutorial Series | In Tamil",
+      "channel": "Error Makes Clever Academy",
+      "durationLabel": "18 min 24 sec",
+      "recommendationReason": "Detailed OOP conceptual breakdown of classes, object state, and methods in Tamil."
     }
   },
   "encapsulation-data-hiding": {
@@ -1251,11 +1251,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
       "recommendationReason": "A focused 6 min 17 sec explanation selected for this lesson instead of a long full-course video."
     },
     "tamil": {
-      "videoId": "bJgMNIWXD3Y",
-      "title": "Class & Inheritance | (2022) Swift Tutorial for Beginners in Tamil",
-      "channel": "Karpom Studios",
-      "durationLabel": "4 min 30 sec",
-      "recommendationReason": "A focused 4 min 30 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "SwJXlFvB9AM",
+      "title": "Inheritance vs Composition in Tamil",
+      "channel": "CodeLogic Tamil",
+      "durationLabel": "11 min 45 sec",
+      "recommendationReason": "Detailed OOP comparison of \"is-a\" vs \"has-a\" design paradigms in Tamil."
     }
   },
   "solid-principles": {
@@ -1308,11 +1308,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "project-cli-task-manager": {
     "english": {
-      "videoId": "UYzCXC2hh0I",
-      "title": "How to Use Claude PROJECTS to Streamline Repetitive Work Tasks",
-      "channel": "Eliot Prince",
-      "durationLabel": "11 min 12 sec",
-      "recommendationReason": "A focused 11 min 12 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "0kF43H7f7Vw",
+      "title": "How to Build a Python CLI Tool People Actually Want to Use",
+      "channel": "ArjanCodes",
+      "durationLabel": "17 min 10 sec",
+      "recommendationReason": "Walkthrough of creating a CLI note-taking tool using standard libraries and Click."
     },
     "tamil": {
       "videoId": "m2xIFRXHnJY",
@@ -1324,11 +1324,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "project-sql-ecommerce-analytics": {
     "english": {
-      "videoId": "eiIhTbFP0ls",
-      "title": "Simple explanation of A/B Testing",
-      "channel": "codebasics",
-      "durationLabel": "5 min 49 sec",
-      "recommendationReason": "A focused 5 min 49 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "q5uM4VKy2Xw",
+      "title": "Data Analyst Portfolio Project | SQL Data Exploration | Project 1/4",
+      "channel": "Alex The Analyst",
+      "durationLabel": "19 min 40 sec",
+      "recommendationReason": "Step-by-step SQL analytics and data exploration walkthrough for e-commerce or large datasets."
     },
     "tamil": {
       "videoId": "8YwiJK67RBo",
@@ -1340,11 +1340,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "project-ml-churn-predictor": {
     "english": {
-      "videoId": "33fGfuleXw0",
-      "title": "XGBoost Explained in Under 3 Minutes",
-      "channel": "DataMListic",
-      "durationLabel": "2 min 55 sec",
-      "recommendationReason": "A focused 2 min 55 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "MSBY1525_iA",
+      "title": "Customer churn prediction using ANN | Deep Learning Tutorial 18 (Tensorflow2.0, Keras & Python)",
+      "channel": "codebasics",
+      "durationLabel": "18 min 50 sec",
+      "recommendationReason": "Deep learning tutorial for building an end-to-end customer churn prediction classification model."
     },
     "tamil": {
       "videoId": "6quLYnt-A2A",
@@ -1356,11 +1356,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "project-portfolio-showcase": {
     "english": {
-      "videoId": "ussgXhJ-cp0",
-      "title": "How to upload project on github | Github Tutorial -  How to use Github",
-      "channel": "Rishabh Mishra",
-      "durationLabel": "4 min 31 sec",
-      "recommendationReason": "A focused 4 min 31 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "1gDkpZ0AjlQ",
+      "title": "Host your website for free with GitHub Pages | Beginners Tutorial",
+      "channel": "Coder Coder",
+      "durationLabel": "11 min",
+      "recommendationReason": "Clear, beginner-friendly guide to deploying your static developer portfolio site via GitHub Pages."
     },
     "tamil": {
       "videoId": "qw27O771OGo",
@@ -1388,11 +1388,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "tables-primary-foreign-keys": {
     "english": {
-      "videoId": "LBcZg9gRmbI",
-      "title": "How to Insert Table In Microsoft Word",
-      "channel": "Office Master Tutorials",
-      "durationLabel": "3 min 17 sec",
-      "recommendationReason": "A focused 3 min 17 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "0_V86F_lEVM",
+      "title": "Primary Key and Foreign Key Constraints in SQL",
+      "channel": "Neso Academy",
+      "durationLabel": "9 min 28 sec",
+      "recommendationReason": "Detailed theoretical and practical walkthrough of primary/foreign key relationships in RDBMS."
     },
     "tamil": {
       "videoId": "ZpO350M6XdI",
@@ -1404,11 +1404,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
   },
   "sql-select-where": {
     "english": {
-      "videoId": "QANWC01mUM4",
-      "title": "Sorting and Filtering Data in Excel | How to Organize and Search Data Efficiently",
-      "channel": "Let Me Explain ",
-      "durationLabel": "5 min 5 sec",
-      "recommendationReason": "A focused 5 min 5 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "3WnL2rZ6xQc",
+      "title": "SQL Basics Tutorial For Beginners | Where Statement | 3/4",
+      "channel": "Alex The Analyst",
+      "durationLabel": "8 min",
+      "recommendationReason": "A focused beginner-friendly MySQL tutorial on how to query and filter data using SELECT and WHERE."
     },
     "tamil": {
       "videoId": "cyDAX6tibks",
