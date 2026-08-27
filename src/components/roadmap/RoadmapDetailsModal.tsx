@@ -27,6 +27,7 @@ interface RoadmapDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
   onStartLearning: (stage: RoadmapStage) => void;
+  forceAvailable?: boolean;
 }
 
 export const RoadmapDetailsModal: React.FC<RoadmapDetailsModalProps> = ({
@@ -34,10 +35,11 @@ export const RoadmapDetailsModal: React.FC<RoadmapDetailsModalProps> = ({
   isOpen,
   onClose,
   onStartLearning,
+  forceAvailable = false,
 }) => {
   if (!isOpen || !stage) return null;
 
-  const isAvailable = stage.status === 'available';
+  const isAvailable = forceAvailable || stage.status === 'available';
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -233,7 +235,7 @@ export const RoadmapDetailsModal: React.FC<RoadmapDetailsModalProps> = ({
               className="w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primaryHover text-surface font-bold shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-all flex items-center justify-center space-x-2 hover:scale-[1.01]"
             >
               <Sparkles className="w-4 h-4 text-primary" />
-              <span>Start Learning — Programming Fundamentals</span>
+              <span>Start Learning — {stage.title}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (

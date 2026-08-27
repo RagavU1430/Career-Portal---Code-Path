@@ -1,6 +1,8 @@
 import React from 'react';
 import { CheckCircle2, Circle, Lock, PlayCircle, Trophy } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
+import { useAuth } from '../../hooks/useAuth';
+import { canAccessModule, canAccessTopic } from '../../utils/courseAccess';
 import type { Course, Module, Topic } from '../../types/course';
 
 interface CourseSidebarProps {
@@ -20,11 +22,12 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
   onOpenLesson,
   onLockedItem,
 }) => {
+  const { isAdmin } = useAuth();
   const { progressMap, getCourseProgressById, isLoading } = useProgress();
   const courseProgress = getCourseProgressById(course.id);
 
   const getTopicIconAndStatus = (topic: Topic, isActive: boolean) => {
-    if (topic.status !== 'available') {
+    if (!canAccessTopic(course, topic.id, progressMap, isAdmin)) {
       return {
         icon: <Lock className="h-3 w-3 text-slate-600" aria-hidden="true" />,
         statusLabel: 'Locked',
@@ -74,7 +77,7 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
         <div className="space-y-3">
           {course.modules.map((module) => {
             const isActiveModule = activeModuleId === module.id;
-            const isModuleAvailable = module.status === 'available';
+            const isModuleAvailable = canAccessModule(course, module.id, progressMap, isAdmin);
 
             return (
               <section key={module.id} className="space-y-1">

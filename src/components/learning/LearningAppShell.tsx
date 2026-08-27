@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Course, Module, Topic } from '../../types/course';
-import type { LessonSource, LessonVideo } from '../../types/lesson';
+import type { LessonSource, LessonVideo, VideoLanguage } from '../../types/lesson';
 import { CourseSidebar } from './CourseSidebar';
 import { LearningTopBar } from './LearningTopBar';
 import { MobileCourseDrawer } from './MobileCourseDrawer';
@@ -14,6 +14,7 @@ interface LearningAppShellProps {
   title?: string;
   resources?: LessonSource[];
   video?: LessonVideo;
+  videos?: Partial<Record<VideoLanguage, LessonVideo>>;
   onOpenNotice: (title: string, targetStep: string, description: string) => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
@@ -26,6 +27,7 @@ export const LearningAppShell: React.FC<LearningAppShellProps> = ({
   title,
   resources = [],
   video,
+  videos,
   onOpenNotice,
   children,
   footer,
@@ -57,7 +59,9 @@ export const LearningAppShell: React.FC<LearningAppShellProps> = ({
         title={title}
         onOpenMenu={() => setCourseDrawerOpen(true)}
         onOpenResources={
-          resources.length > 0 || video ? () => setResourceDrawerOpen(true) : undefined
+          resources.length > 0 || video || videos?.english || videos?.tamil
+            ? () => setResourceDrawerOpen(true)
+            : undefined
         }
         onOpenNotice={onOpenNotice}
       />
@@ -93,6 +97,7 @@ export const LearningAppShell: React.FC<LearningAppShellProps> = ({
         isOpen={isResourceDrawerOpen}
         sources={resources}
         video={video}
+        videos={videos}
         onClose={() => setResourceDrawerOpen(false)}
       />
     </div>

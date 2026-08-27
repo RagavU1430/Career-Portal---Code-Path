@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BookOpen, Code2, LogOut, Menu, Search, UserCircle } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useProgress } from '../../hooks/useProgress';
+import { canAccessModule, canAccessTopic } from '../../utils/courseAccess';
 import type { Course, Module, Topic } from '../../types/course';
 
 interface LearningTopBarProps {
@@ -26,7 +28,8 @@ export const LearningTopBar: React.FC<LearningTopBarProps> = ({
   onOpenResources,
   onOpenNotice,
 }) => {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
+  const { progressMap } = useProgress();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const displayName =
@@ -38,8 +41,10 @@ export const LearningTopBar: React.FC<LearningTopBarProps> = ({
     const moduleItems: SearchItem[] = course.modules.map((module: Module) => ({
       label: module.title,
       description: `Module ${module.order}`,
-      path: module.status === 'available' ? `/courses/${course.id}/modules/${module.id}` : undefined,
-      locked: module.status !== 'available',
+      path: canAccessModule(course, module.id, progressMap, isAdmin)
+        ? `/courses/${course.id}/modules/${module.id}`
+        : undefined,
+      locked: !canAccessModule(course, module.id, progressMap, isAdmin),
     }));
 
     const topicItems: SearchItem[] = course.modules.flatMap((module: Module) =>
@@ -47,15 +52,15 @@ export const LearningTopBar: React.FC<LearningTopBarProps> = ({
         label: topic.title,
         description: `${module.title} lesson`,
         path:
-          topic.status === 'available'
+          canAccessTopic(course, topic.id, progressMap, isAdmin)
             ? `/courses/${course.id}/modules/${module.id}/lessons/${topic.id}`
             : undefined,
-        locked: topic.status !== 'available',
+        locked: !canAccessTopic(course, topic.id, progressMap, isAdmin),
       }))
     );
 
     return [{ label: course.title, description: 'Course', path: `/courses/${course.id}` }, ...moduleItems, ...topicItems];
-  }, [course]);
+  }, [course, progressMap, isAdmin]);
 
   const filteredItems =
     query.trim().length === 0

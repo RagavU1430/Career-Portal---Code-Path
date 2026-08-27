@@ -1,6 +1,8 @@
 import React from 'react';
 import { CheckCircle2, Circle, Lock, PlayCircle, X } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
+import { useAuth } from '../../hooks/useAuth';
+import { canAccessModule, canAccessTopic } from '../../utils/courseAccess';
 import type { Course, Module, Topic } from '../../types/course';
 
 interface MobileCourseDrawerProps {
@@ -24,13 +26,14 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
   onOpenLesson,
   onLockedItem,
 }) => {
+  const { isAdmin } = useAuth();
   const { progressMap, getCourseProgressById, isLoading } = useProgress();
   if (!isOpen) return null;
 
   const courseProgress = getCourseProgressById(course.id);
 
   const getTopicIconAndStatus = (topic: Topic, isActive: boolean) => {
-    if (topic.status !== 'available') {
+    if (!canAccessTopic(course, topic.id, progressMap, isAdmin)) {
       return {
         icon: <Lock className="h-3.5 w-3.5 text-slate-600 shrink-0" aria-hidden="true" />,
         isAvailable: false,
@@ -95,7 +98,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
           <div className="space-y-4">
             {course.modules.map((module) => {
               const isActiveModule = module.id === activeModuleId;
-              const isModuleAvailable = module.status === 'available';
+              const isModuleAvailable = canAccessModule(course, module.id, progressMap, isAdmin);
 
               return (
                 <section key={module.id} className="space-y-2">

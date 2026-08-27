@@ -20,7 +20,7 @@ import { useProgress } from '../hooks/useProgress';
 import type { LearningTrack } from '../types/dashboard';
 
 export const AppPage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const { continueLearning, summary, getCourseProgressById, progressMap, isLoading } = useProgress();
 
@@ -47,8 +47,22 @@ export const AppPage: React.FC = () => {
   };
 
   const openTrack = (track: LearningTrack) => {
-    if (track.id === 'programming') {
-      navigate('/courses/programming-fundamentals');
+    const courseIds: Record<string, string> = {
+      programming: 'programming-fundamentals',
+      oop: 'oop',
+      dsa: 'dsa',
+      sql: 'sql-databases',
+      datascience: 'data-science',
+      aiml: 'ai-ml',
+      cs: 'cs-fundamentals',
+      cloud: 'cloud-deployment',
+      projects: 'projects',
+      jobready: 'job-ready',
+    };
+    const targetCourseId = courseIds[track.id];
+
+    if (targetCourseId && (isAdmin || track.id === 'programming')) {
+      navigate(`/courses/${targetCourseId}`);
       return;
     }
 
@@ -245,8 +259,9 @@ export const AppPage: React.FC = () => {
               </button>
             </div>
             <div className="divide-y divide-slate-800">
-              {initialLearningTracks.slice(0, 4).map((track) => {
+              {initialLearningTracks.map((track) => {
                 const isPrimary = track.id === 'programming';
+                const isAvailable = isPrimary || isAdmin;
                 const isProg = isPrimary && courseProgress.status === 'in_progress';
                 const isDone = isPrimary && courseProgress.status === 'completed';
 
@@ -271,12 +286,12 @@ export const AppPage: React.FC = () => {
                           ? 'border-success/30 bg-success/10 text-success'
                           : isProg
                             ? 'border-primary/30 bg-primary/10 text-primary'
-                            : isPrimary
+                            : isAvailable
                               ? 'border-slate-700 bg-slate-950 text-slate-300'
                               : 'border-slate-800 bg-slate-950 text-slate-500'
                       }`}
                     >
-                      {isDone ? '✓ Completed' : isProg ? 'In Progress' : isPrimary ? 'Available' : 'Locked'}
+                      {isDone ? '✓ Completed' : isProg ? 'In Progress' : isAvailable ? 'Available' : 'Locked'}
                     </span>
                   </button>
                 );

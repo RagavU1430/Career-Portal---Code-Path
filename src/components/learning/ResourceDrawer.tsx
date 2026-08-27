@@ -1,11 +1,12 @@
 import React from 'react';
 import { ExternalLink, X } from 'lucide-react';
-import type { LessonSource, LessonVideo } from '../../types/lesson';
+import type { LessonSource, LessonVideo, VideoLanguage } from '../../types/lesson';
 
 interface ResourceDrawerProps {
   isOpen: boolean;
   sources: LessonSource[];
   video?: LessonVideo;
+  videos?: Partial<Record<VideoLanguage, LessonVideo>>;
   onClose: () => void;
 }
 
@@ -13,6 +14,7 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({
   isOpen,
   sources,
   video,
+  videos,
   onClose,
 }) => {
   if (!isOpen) return null;
@@ -42,20 +44,27 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({
         </div>
 
         <div className="space-y-4 px-5 py-5">
-          {video && (
-            <a
-              href={`https://www.youtube.com/watch?v=${video.videoId}`}
-              target="_blank"
-              rel="noreferrer"
-              className="block rounded-xl border border-slate-800 bg-slate-900 p-4 hover:border-primary/40"
-            >
-              <p className="text-xs font-semibold text-primary">Video</p>
-              <h3 className="mt-1 text-sm font-bold text-slate-100">{video.title}</h3>
-              <p className="mt-1 text-xs text-slate-500">
-                {video.channel} - recommended start {video.recommendedTimestamp}
-              </p>
-            </a>
-          )}
+          {(videos?.english || videos?.tamil || video) &&
+            ([
+              ['English Video', videos?.english || video],
+              ['Tamil Video', videos?.tamil],
+            ] as const)
+              .filter(([, item]) => Boolean(item))
+              .map(([label, item]) => (
+                <a
+                  key={`${label}-${item?.videoId}`}
+                  href={item?.youtubeUrl || `https://www.youtube.com/watch?v=${item?.videoId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block rounded-xl border border-slate-800 bg-slate-900 p-4 hover:border-primary/40"
+                >
+                  <p className="text-xs font-semibold text-primary">{label}</p>
+                  <h3 className="mt-1 text-sm font-bold text-slate-100">{item?.title}</h3>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {item?.channel} - recommended start {item?.recommendedTimestamp || '00:00'}
+                  </p>
+                </a>
+              ))}
 
           {sources.map((source) => (
             <a

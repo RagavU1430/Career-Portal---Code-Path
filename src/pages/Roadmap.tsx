@@ -18,12 +18,14 @@ import { NoticeModal } from '../components/ui/NoticeModal';
 import { coursesCatalog } from '../data/courseData';
 import { roadmapFilters, roadmapStages } from '../data/roadmapData';
 import { useProgress } from '../hooks/useProgress';
+import { useAuth } from '../hooks/useAuth';
 import type { RoadmapCategory, RoadmapStage } from '../types/roadmap';
 
 const stageIcons = [Code2, Route, BarChart3, Database, Code2, BarChart3, Route, Cloud, Code2, Briefcase];
 
 export const Roadmap: React.FC = () => {
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const { getCourseProgressById, continueLearning, isLoading } = useProgress();
   const course = coursesCatalog['programming-fundamentals'];
   const courseProgress = getCourseProgressById('programming-fundamentals');
@@ -53,8 +55,8 @@ export const Roadmap: React.FC = () => {
 
   const startStage = (stage: RoadmapStage) => {
     setIsDetailsOpen(false);
-    if (stage.id === 'programming-fundamentals') {
-      navigate('/courses/programming-fundamentals');
+    if (isAdmin || stage.id === 'programming-fundamentals') {
+      navigate(`/courses/${stage.id}`);
       return;
     }
 
@@ -129,7 +131,7 @@ export const Roadmap: React.FC = () => {
             const isPrimary = stage.id === 'programming-fundamentals';
             const isCompleted = isPrimary && courseProgress.status === 'completed';
             const isInProgress = isPrimary && courseProgress.status === 'in_progress';
-            const isAvailable = isPrimary;
+            const isAvailable = isPrimary || isAdmin;
 
             return (
               <article
@@ -236,6 +238,7 @@ export const Roadmap: React.FC = () => {
         isOpen={isDetailsOpen}
         onClose={() => setIsDetailsOpen(false)}
         onStartLearning={startStage}
+        forceAvailable={isAdmin}
       />
 
       <NoticeModal

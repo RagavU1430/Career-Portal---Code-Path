@@ -7,12 +7,15 @@ import { LearningUnavailable } from '../components/learning/LearningUnavailable'
 import { NoticeModal } from '../components/ui/NoticeModal';
 import { getCourseById } from '../data/courseData';
 import { useProgress } from '../hooks/useProgress';
+import { useAuth } from '../hooks/useAuth';
+import { canAccessCourse, canAccessModule } from '../utils/courseAccess';
 import type { Module } from '../types/course';
 
 export const CoursePage: React.FC = () => {
   const { courseId = 'programming-fundamentals' } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
-  const { getCourseProgressById, getModuleProgressById, continueLearning, isLoading } = useProgress();
+  const { isAdmin } = useAuth();
+  const { progressMap, getCourseProgressById, getModuleProgressById, continueLearning, isLoading } = useProgress();
   const [modalState, setModalState] = useState({
     isOpen: false,
     title: '',
@@ -32,6 +35,17 @@ export const CoursePage: React.FC = () => {
     );
   }
 
+  if (!canAccessCourse(course, progressMap, isAdmin)) {
+    return (
+      <LearningUnavailable
+        title="Course locked"
+        description="Complete the prerequisite course to unlock this learning track."
+        backTo="/app"
+        backLabel="Back to dashboard"
+      />
+    );
+  }
+
   const courseProgress = getCourseProgressById(course.id);
 
   const handleOpenNotice = (title: string, targetStep: string, description: string) => {
@@ -43,7 +57,7 @@ export const CoursePage: React.FC = () => {
   };
 
   const openModule = (module: Module) => {
-    if (module.status === 'available') {
+    if (canAccessModule(course, module.id, progressMap, isAdmin)) {
       navigate(`/courses/${course.id}/modules/${module.id}`);
       return;
     }
@@ -163,7 +177,7 @@ export const CoursePage: React.FC = () => {
           <div className="divide-y divide-slate-800">
             {course.modules.map((module) => {
               const modProgress = getModuleProgressById(course.id, module.id);
-              const isAvailable = module.status === 'available';
+              const isAvailable = canAccessModule(course, module.id, progressMap, isAdmin);
               const isModCompleted = modProgress.status === 'completed';
               const isModInProgress = modProgress.completedLessons > 0 || modProgress.inProgressLessons > 0;
 

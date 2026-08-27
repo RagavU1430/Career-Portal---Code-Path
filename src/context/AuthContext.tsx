@@ -33,6 +33,7 @@ interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
+  isAdmin: boolean;
   signIn: typeof authService.signIn;
   signUp: typeof authService.signUp;
   loginAsDeveloper: () => void;
@@ -142,10 +143,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const isAdmin = Boolean(
+    user &&
+      (user.id === DEV_MOCK_USER.id ||
+        user.email === DEV_MOCK_USER.email ||
+        user.app_metadata?.role === 'admin' ||
+        user.app_metadata?.role === 'developer')
+  );
+
   const value: AuthContextType = {
     user,
     session,
     loading,
+    isAdmin,
     signIn: authService.signIn,
     signUp: authService.signUp,
     loginAsDeveloper,

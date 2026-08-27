@@ -8,12 +8,15 @@ import { NoticeModal } from '../components/ui/NoticeModal';
 import { getCourseById, getModuleById } from '../data/courseData';
 import { getLessonById } from '../data/lessonData';
 import { useProgress } from '../hooks/useProgress';
+import { useAuth } from '../hooks/useAuth';
+import { canAccessModule, canAccessTopic, getFirstAccessibleTopic } from '../utils/courseAccess';
 import type { Topic } from '../types/course';
 
 export const ModulePage: React.FC = () => {
   const { courseId = 'programming-fundamentals', moduleId = 'programming-foundations' } =
     useParams<{ courseId: string; moduleId: string }>();
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const { progressMap, getModuleProgressById, isLoading } = useProgress();
   const [modalState, setModalState] = useState({
     isOpen: false,
@@ -46,6 +49,17 @@ export const ModulePage: React.FC = () => {
     );
   }
 
+  if (!canAccessModule(course, moduleData.id, progressMap, isAdmin)) {
+    return (
+      <LearningUnavailable
+        title="Module locked"
+        description="Complete the previous lessons to unlock this module."
+        backTo={`/courses/${course.id}`}
+        backLabel="Back to course"
+      />
+    );
+  }
+
   const moduleProgress = getModuleProgressById(course.id, moduleData.id);
 
   const handleOpenNotice = (title: string, targetStep: string, description: string) => {
@@ -59,7 +73,7 @@ export const ModulePage: React.FC = () => {
   const openTopic = (topic: Topic) => {
     const targetLesson = getLessonById(topic.id);
     if (
-      topic.status === 'available' &&
+      canAccessTopic(course, topic.id, progressMap, isAdmin) &&
       targetLesson?.courseId === course.id &&
       targetLesson.moduleId === moduleData.id
     ) {
@@ -68,13 +82,18 @@ export const ModulePage: React.FC = () => {
     }
 
     handleOpenNotice(
-      `${topic.title} is coming soon`,
-      'Future lesson',
-      'This lesson is part of the next curriculum update. You have access to Lesson 1: What is Programming?'
+      `${topic.title} is locked`,
+      'Complete the previous lesson',
+      'Lessons unlock in order after the previous lesson is completed.'
     );
   };
 
-  const firstAvailableTopic = moduleData.topics.find((topic) => topic.status === 'available');
+  const firstAvailableTopic =
+    moduleData.topics.find(
+      (topic) =>
+        progressMap[topic.id]?.status !== 'completed' &&
+        canAccessTopic(course, topic.id, progressMap, isAdmin)
+    ) || getFirstAccessibleTopic(course, moduleData, progressMap, isAdmin);
 
   const isModuleDone = moduleProgress.status === 'completed';
   const isModuleStarted = moduleProgress.completedLessons > 0 || moduleProgress.inProgressLessons > 0;
@@ -133,7 +152,7 @@ export const ModulePage: React.FC = () => {
               onClick={() => firstAvailableTopic && openTopic(firstAvailableTopic)}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-surface hover:bg-primaryHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {isModuleDone ? 'Review Lesson 1' : isModuleStarted ? 'Continue Lesson 1' : 'Start Lesson 1'}
+              {isModuleDone ? 'Review Module' : isModuleStarted ? 'Continue Module' : 'Start Module'}
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -191,7 +210,7 @@ export const ModulePage: React.FC = () => {
               const record = progressMap[topic.id];
               const isCompleted = record?.status === 'completed';
               const isInProgress = record?.status === 'in_progress';
-              const isAvailable = topic.status === 'available';
+              const isAvailable = canAccessTopic(course, topic.id, progressMap, isAdmin);
 
               return (
                 <button
