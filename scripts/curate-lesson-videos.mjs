@@ -227,6 +227,11 @@ const reviewedOverrides = {
     durationLabel: '11 min 45 sec', recommendationReason: 'Detailed OOP comparison of "is-a" vs "has-a" design paradigms in Tamil.',
     durationSeconds: 705, score: 100, searchRank: 1,
   },
+  'arithmetic-operators:tamil': {
+    videoId: '7b7qB450KIs', title: '#4 Arithmetic Operators in Python | Python Tutorial for Beginners in Tamil', channel: 'KaaShiv InfoTech',
+    durationLabel: '6 min 30 sec', recommendationReason: 'A focused 6 min 30 sec explanation of arithmetic operations in Python for beginners.',
+    durationSeconds: 390, score: 100, searchRank: 1,
+  },
 };
 
 const cleanWords = (value) =>

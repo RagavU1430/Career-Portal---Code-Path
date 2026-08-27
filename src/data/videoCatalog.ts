@@ -99,11 +99,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
       "recommendationReason": "A focused 8 min 2 sec explanation selected for this lesson instead of a long full-course video."
     },
     "tamil": {
-      "videoId": "2NrrYLmEI2k",
-      "title": "Language Tamil - Python Basics - Logical Operators",
-      "channel": "Thinking Monks Tamil",
-      "durationLabel": "2 min 14 sec",
-      "recommendationReason": "A focused 2 min 14 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "7b7qB450KIs",
+      "title": "#4 Arithmetic Operators in Python | Python Tutorial for Beginners in Tamil",
+      "channel": "KaaShiv InfoTech",
+      "durationLabel": "6 min 30 sec",
+      "recommendationReason": "A focused 6 min 30 sec explanation of arithmetic operations in Python for beginners."
     }
   },
   "comparison-operators": {
@@ -131,11 +131,11 @@ export const videoCatalog: Record<string, { english: CuratedVideo; tamil: Curate
       "recommendationReason": "A focused 5 min 4 sec explanation selected for this lesson instead of a long full-course video."
     },
     "tamil": {
-      "videoId": "y7O9MAIQ_ts",
-      "title": "Logical Operators In C# With Example | C# Tutorial | Tutorial in Tamil | Tamil Programmer",
-      "channel": "Tamil Programmer",
-      "durationLabel": "8 min 38 sec",
-      "recommendationReason": "A focused 8 min 38 sec explanation selected for this lesson instead of a long full-course video."
+      "videoId": "2NrrYLmEI2k",
+      "title": "Language Tamil - Python Basics - Logical Operators",
+      "channel": "Thinking Monks Tamil",
+      "durationLabel": "2 min 14 sec",
+      "recommendationReason": "A focused 2 min 14 sec explanation selected for this lesson instead of a long full-course video."
     }
   },
   "if-statements": {
